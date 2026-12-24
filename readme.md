@@ -1,93 +1,91 @@
-# Boilerplate MVC em Node.js com PostgreSQL - Aulas de computação
+<h1 align="center">🧩 MVC com Node.js e PostgreSQL</h1>
 
+<p align="center">Projeto de aula para praticar a arquitetura MVC: alunos, professores, cursos e usuários.</p>
 
-## 🤠Funcionamento dos models, controllers e endpoints, por Mirela Bianchi:
-Neste projeto os models são os arquivos que definem a estrutura que guia o banco de dados, definindo seus campos e regras.
-Os Controllers são os arquivos utilizados para controlar a lógica das requisições que são feitas, utilizando os models para alterar ou adicionar dados.
-Por fim, os endpoints são responsáveis por se comunicarem com os controllers, a fim de direcionar o usuário por meio de rotas específicas, procuradas por meio das requisições, por exemplo quando temos "http://localhost:3000/alunos" ou "http://localhost:3000/professores" nos direcionando a requisições feitas para "alunos" ou "professores".
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/EJS-B4CA65?style=flat-square&logo=ejs&logoColor=black" alt="EJS">
+  <img src="https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white" alt="Jest">
+  <img src="https://img.shields.io/badge/Inteli-2E2640?style=flat-square" alt="Inteli">
+</p>
 
-## 🤠Explique como ocorre o envio e o recebimento de dados no formato JSON neste projeto:
-No projeto, as rotas definidas em routes/ podem retornar respostas em JSON, especialmente para APIs, por exemplo quando eu uso o POST para deletar os dados das tabelas anteriores.
+---
 
-## 🤠Explique como qual a importância de usar HTML básico com formulários e tabelas para organizar e manipular dados no navegador:
-No projeto o HTML básico garante compatibilidade com diversos navegadores e dispositivos, além de facilitar a manutenção e acessibilidade da aplicação.
+## 🧠 O que pratiquei
 
-## Requisitos
+- **Models** definem a estrutura e o acesso aos dados no banco.
+- **Controllers** cuidam da lógica das requisições e usam os models para ler ou alterar dados.
+- **Rotas** ligam cada endereço ao controller certo, como `/alunos` ou `/professores`.
+- **Views** em EJS mostram os dados em formulários e tabelas HTML.
 
-- Node.js (versão X.X.X)
-- PostgreSQL (versão X.X.X)
-
-## Instalação
-
-1. **Clonar o repositório:**
-
-```bash
-   git clone https://github.com/seu-usuario/seu-projeto.git
-   cd seu-projeto
+```mermaid
+flowchart LR
+    N[Navegador] --> R[Rotas] --> C[Controllers] --> M[Models] --> D[(PostgreSQL)]
+    C --> V[Views EJS] --> N
 ```
 
-2. **Instalar as dependências:**
-    
+## 🔗 Rotas
+
+O projeto tem dois pontos de entrada:
+
+| Arquivo | Rotas | Conteúdo |
+|---|---|---|
+| `app.js` | `/alunos`, `/professores`, `/cursos` | Cadastros com páginas em EJS |
+| `server.js` | `/users`, `/`, `/about` | API de usuários em JSON e páginas de exemplo |
+
+A API de usuários aceita `GET`, `POST`, `PUT` e `DELETE`. Há exemplos prontos em [`rest.http`](rest.http).
+
+## 🚀 Como rodar
+
+Requer Node.js e um banco PostgreSQL com SSL (o Supabase, por exemplo).
+
 ```bash
+git clone https://github.com/Mirelasbianchi/mvc-mirela-aulas.git
+cd mvc-mirela-aulas
 npm install
 ```
-    
-3. **Configurar o arquivo `.env`:**
-    
-Renomeie o arquivo `.env.example` para `.env` e configure as variáveis de ambiente necessárias, como as configurações do banco de dados PostgreSQL.
-    
 
-Configuração do Banco de Dados
-------------------------------
+Crie um arquivo `.env` na raiz:
 
-1. **Criar banco de dados:**
-    
-    Crie um banco de dados PostgreSQL com o nome especificado no seu arquivo `.env`.
-    
-2. **Executar o script SQL de inicialização:**
-    
-```bash
-npm run init-db
+```env
+DB_HOST=endereco_do_banco
+DB_PORT=5432
+DB_USER=seu_usuario
+DB_PASSWORD=sua_senha
+DB_DATABASE=nome_do_banco
+PORT=3000
 ```
-    
-Isso criará a tabela `users` no seu banco de dados PostgreSQL com UUID como chave primária e inserirá alguns registros de exemplo.
-    
 
-Funcionalidades
----------------
+```bash
+npm run init-db    # cria a tabela users com registros de exemplo
+npm start          # server.js: usuários
+node app.js        # app.js: alunos, professores e cursos
+```
 
-* **Padrão MVC:** Estrutura organizada em Model, View e Controller.
-* **PostgreSQL:** Banco de dados relacional utilizado para persistência dos dados.
-* **UUID:** Utilização de UUID como chave primária na tabela `users`.
-* **Scripts com `nodemon`:** Utilização do `nodemon` para reiniciar automaticamente o servidor após alterações no código.
-* **Testes:** Inclui estrutura básica para testes automatizados.
+> O `init-db` cria só a tabela `users`. Para usar o `app.js`, crie antes as tabelas `aluno`, `professor` e `curso`.
 
-Scripts Disponíveis
--------------------
+## 🧪 Testes
 
-* `npm start`: Inicia o servidor Node.js.
-* `npm run dev`: Inicia o servidor com `nodemon`, reiniciando automaticamente após alterações no código.
-* `npm run test`: Executa os testes automatizados.
-* `npm run test:coverage`: Executa os testes e gera um relatório de cobertura de código.
+```bash
+npm test
+npm run test:coverage
+```
 
-Estrutura de Diretórios
------------------------
+## 📁 Estrutura
 
-* **`config/`**: Configurações do banco de dados e outras configurações do projeto.
-* **`controllers/`**: Controladores da aplicação (lógica de negócio).
-* **`models/`**: Modelos da aplicação (definições de dados e interações com o banco de dados).
-* **`routes/`**: Rotas da aplicação.
-* **`tests/`**: Testes automatizados.
-* **`views/`**: Views da aplicação (se aplicável).
+```
+mvc-mirela-aulas/
+├── config/         # conexão com o banco
+├── controllers/    # lógica das requisições
+├── models/         # acesso aos dados
+├── routes/         # rotas
+├── services/       # regras de negócio de usuários
+├── tests/          # testes com Jest
+└── views/          # páginas em EJS
+```
 
-Contribuição
-------------
+---
 
-Contribuições são bem-vindas! Sinta-se à vontade para abrir um issue ou enviar um pull request.
-
-Licença
--------
-
-Este projeto está licenciado sob a Licença MIT.
-
-Este README.md fornece uma visão geral clara do boilerplate, incluindo instruções de instalação, configuração do banco de dados, funcionalidades principais, scripts disponíveis, estrutura de diretórios, como contribuir e informações de licença. Certifique-se de personalizar as seções com detalhes específicos do seu projeto conforme necessário.
+<p align="center">Feito por <a href="https://github.com/Mirelasbianchi"><b>Mirela Bianchi</b></a> · <a href="https://www.linkedin.com/in/mirela-bianchi-608601254/">LinkedIn</a></p>
